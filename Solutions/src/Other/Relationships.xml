@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="bpf_ya_facilityuser_ya_facilityuserapproval" />
+  <EntityRelationship Name="business_unit_ya_facilityuser" />
+  <EntityRelationship Name="business_unit_ya_request" />
+  <EntityRelationship Name="lk_ya_facilityuser_createdby" />
+  <EntityRelationship Name="lk_ya_facilityuser_modifiedby" />
+  <EntityRelationship Name="lk_ya_facilityuserapproval_activestageid" />
+  <EntityRelationship Name="lk_ya_facilityuserapproval_createdby" />
+  <EntityRelationship Name="lk_ya_facilityuserapproval_modifiedby" />
+  <EntityRelationship Name="lk_ya_facilityuserapproval_processid" />
+  <EntityRelationship Name="lk_ya_request_createdby" />
+  <EntityRelationship Name="lk_ya_request_modifiedby" />
+  <EntityRelationship Name="organization_ya_facilityuserapproval" />
+  <EntityRelationship Name="owner_ya_facilityuser" />
+  <EntityRelationship Name="owner_ya_request" />
+  <EntityRelationship Name="team_ya_facilityuser" />
+  <EntityRelationship Name="team_ya_request" />
+  <EntityRelationship Name="user_ya_facilityuser" />
+  <EntityRelationship Name="user_ya_request" />
+  <EntityRelationship Name="ya_Request_ya_FacilityUser_ya_FacilityUse" />
+  <EntityRelationship Name="ya_ya_facilityuser_Approver1_systemuser" />
+  <EntityRelationship Name="ya_ya_facilityuser_Approver2_systemuser" />
+  <EntityRelationship Name="ya_ya_request_Personnel_systemuser" />
+  <EntityRelationship Name="ya_request_ya_approver_systemuser" />
+  <EntityRelationship Name="ya_requestfacility_ya_request_ya_request" />
+  <EntityRelationship Name="ya_requestfacility_ya_facility_ya_facility" />
+</EntityRelationships>

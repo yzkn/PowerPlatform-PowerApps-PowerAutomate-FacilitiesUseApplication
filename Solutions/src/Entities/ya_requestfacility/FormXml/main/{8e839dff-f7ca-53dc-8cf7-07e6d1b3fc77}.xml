@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8e839dff-f7ca-53dc-8cf7-07e6d1b3fc77}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs><tab verticallayout="true" id="{03390e9f-75d2-5140-be0b-eb50cbcc45e0}" IsUserDefined="1"><labels><label description="全般" languagecode="1041" /></labels>
+        <columns><column width="100%"><sections><section showlabel="true" showbar="false" IsUserDefined="0" id="{d6f0ea94-d1de-51cc-b729-dde240093106}" name="General"><labels><label description="利用する施設" languagecode="1041" /></labels>
+        <rows>
+<row><cell id="{5ede2736-d8e7-5b0a-945c-e3399a44f503}"><labels><label description="利用申請" languagecode="1041" /></labels><control id="ya_request" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_request" /></cell></row>
+<row><cell id="{59331594-b9a7-5058-9e14-281e271d26bc}"><labels><label description="施設" languagecode="1041" /></labels><control id="ya_facility" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_facility" /></cell></row>
+<row><cell id="{1dfe9525-d700-549a-85af-a04e1e6608e5}"><labels><label description="名前" languagecode="1041" /></labels><control id="ya_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_name" disabled="true" /></cell></row>
+<row><cell id="{25cff4d7-0106-52a4-bc58-fa2c34e86392}"><labels><label description="開始日時" languagecode="1041" /></labels><control id="ya_startdatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_startdatetime" disabled="true" /></cell></row>
+<row><cell id="{5c505c70-5dbd-5f02-9bb2-d6e961b52c61}"><labels><label description="終了日時" languagecode="1041" /></labels><control id="ya_enddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_enddatetime" disabled="true" /></cell></row>
+<row><cell id="{778677ab-c969-5369-95af-df5483a228af}"><labels><label description="申請の状況" languagecode="1041" /></labels><control id="ya_progress" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ya_progress" disabled="true" /></cell></row>
+</rows></section></sections></column></columns></tab></tabs>
+      <DisplayConditions Order="0" FallbackForm="true"><Everyone /></DisplayConditions>
+      <formLibraries>
+        <Library name="ya_kose_form.js" libraryUniqueId="{05f3d18d-0f58-54bf-ad37-5e7b30ab8770}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="KoseForm.onLoadFacility" libraryName="ya_kose_form.js" handlerUniqueId="{91a88c38-4d7c-5226-a365-abb28ff78dfa}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames><LocalizedName description="情報" languagecode="1041" /></LocalizedNames>
+  </systemform>
+</forms>

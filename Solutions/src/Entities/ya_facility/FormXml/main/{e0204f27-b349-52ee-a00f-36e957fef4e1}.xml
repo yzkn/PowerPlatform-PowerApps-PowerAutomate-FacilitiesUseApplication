@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e0204f27-b349-52ee-a00f-36e957fef4e1}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs><tab verticallayout="true" id="{6b9467dd-b6e9-5e6e-8708-2a97138934fe}" IsUserDefined="1"><labels><label description="全般" languagecode="1041" /></labels>
+        <columns><column width="100%"><sections><section showlabel="true" showbar="false" IsUserDefined="0" id="{5664f55c-bffa-55cd-bc26-0852c50dd3ba}" name="General"><labels><label description="施設" languagecode="1041" /></labels>
+        <rows>
+<row><cell id="{bb560a8c-923e-5128-b9e6-d9688445f0d1}"><labels><label description="施設名" languagecode="1041" /></labels><control id="ya_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_name" /></cell></row>
+<row><cell id="{5562163f-e1e1-5e58-9809-f0dba0109beb}"><labels><label description="施設コード" languagecode="1041" /></labels><control id="ya_code" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_code" /></cell></row>
+<row><cell id="{911956d3-3c97-5db8-b7a1-dbb7f09c43f6}"><labels><label description="表示順" languagecode="1041" /></labels><control id="ya_order" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_order" /></cell></row>
+<row><cell id="{796eb325-b1d2-5821-9fbc-9a4e2bb24aeb}"><labels><label description="備考" languagecode="1041" /></labels><control id="ya_note" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_note" /></cell></row>
+</rows></section><section showlabel="true" showbar="false" IsUserDefined="0" id="{7885059e-6908-52af-bbbe-d042618ec0ed}" name="calendar"><labels><label description="予約の状況 (申請中と承認)" languagecode="1041" /></labels>
+        <rows><row><cell id="{1192559d-86f2-5235-9982-cb5f075aea25}" locklevel="0" colspan="1" rowspan="1" showlabel="false"><labels><label description="予約カレンダー" languagecode="1041" /></labels><control indicationOfSubgrid="true" id="calendar" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{c12ce0da-7d78-590f-bc6b-802511a340fb}"><parameters><TargetEntityType>ya_requestfacility</TargetEntityType><ViewId>{a99c01ed-ec12-54c5-a363-f993fc02c502}</ViewId><IsUserView>false</IsUserView><EnableViewPicker>false</EnableViewPicker><RelationshipName>ya_requestfacility_ya_facility_ya_facility</RelationshipName></parameters></control></cell></row></rows></section></sections></column></columns></tab></tabs>
+      <DisplayConditions Order="0" FallbackForm="true"><Everyone /></DisplayConditions>
+      <controlDescriptions><controlDescription forControl="{c12ce0da-7d78-590f-bc6b-802511a340fb}"><customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}"><parameters><TargetEntityType>ya_requestfacility</TargetEntityType><ViewId>{a99c01ed-ec12-54c5-a363-f993fc02c502}</ViewId><IsUserView>false</IsUserView><EnableViewPicker>false</EnableViewPicker><RelationshipName>ya_requestfacility_ya_facility_ya_facility</RelationshipName></parameters></customControl><customControl formFactor="0" name="MscrmControls.ActivityCalendarControl.ActivityCalendarControl"><parameters><data-set name="Calendar"><TargetEntityType>ya_requestfacility</TargetEntityType><ViewId>{a99c01ed-ec12-54c5-a363-f993fc02c502}</ViewId><IsUserView>false</IsUserView><EnableViewPicker>false</EnableViewPicker><RelationshipName>ya_requestfacility_ya_facility_ya_facility</RelationshipName><FilteredViewIds /><StartDate>ya_startdatetime</StartDate><Description>ya_name</Description><EndDate>ya_enddatetime</EndDate></data-set></parameters></customControl><customControl formFactor="2" name="MscrmControls.ActivityCalendarControl.ActivityCalendarControl"><parameters><data-set name="Calendar"><TargetEntityType>ya_requestfacility</TargetEntityType><ViewId>{a99c01ed-ec12-54c5-a363-f993fc02c502}</ViewId><IsUserView>false</IsUserView><EnableViewPicker>false</EnableViewPicker><RelationshipName>ya_requestfacility_ya_facility_ya_facility</RelationshipName><FilteredViewIds /><StartDate>ya_startdatetime</StartDate><Description>ya_name</Description><EndDate>ya_enddatetime</EndDate></data-set></parameters></customControl><customControl formFactor="1" name="MscrmControls.ActivityCalendarControl.ActivityCalendarControl"><parameters><data-set name="Calendar"><TargetEntityType>ya_requestfacility</TargetEntityType><ViewId>{a99c01ed-ec12-54c5-a363-f993fc02c502}</ViewId><IsUserView>false</IsUserView><EnableViewPicker>false</EnableViewPicker><RelationshipName>ya_requestfacility_ya_facility_ya_facility</RelationshipName><FilteredViewIds /><StartDate>ya_startdatetime</StartDate><Description>ya_name</Description><EndDate>ya_enddatetime</EndDate></data-set></parameters></customControl></controlDescription></controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames><LocalizedName description="情報" languagecode="1041" /></LocalizedNames>
+  </systemform>
+</forms>
