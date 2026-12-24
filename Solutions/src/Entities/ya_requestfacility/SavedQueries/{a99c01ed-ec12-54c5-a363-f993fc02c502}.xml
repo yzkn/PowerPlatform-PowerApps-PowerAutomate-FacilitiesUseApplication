@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{a99c01ed-ec12-54c5-a363-f993fc02c502}</savedqueryid>
+    <layoutxml><grid name="resultset" jump="ya_name" select="1" icon="1" preview="1"><row name="result" id="ya_requestfacilityid">
+      <cell name="ya_startdatetime" width="150" /><cell name="ya_enddatetime" width="150" /><cell name="ya_facility" width="160" /><cell name="ya_name" width="260" /><cell name="ya_progress" width="120" /><cell name="ya_request" width="110" />
+    </row></grid></layoutxml>
+    <querytype>0</querytype>
+    <fetchxml><fetch version="1.0" mapping="logical"><entity name="ya_requestfacility">
+      <attribute name="ya_requestfacilityid" /><attribute name="ya_startdatetime" /><attribute name="ya_enddatetime" /><attribute name="ya_facility" /><attribute name="ya_name" /><attribute name="ya_progress" /><attribute name="ya_request" />
+      <filter type="and"><condition attribute="statecode" operator="eq" value="0" /><condition attribute="ya_progress" operator="in"><value>100000001</value><value>100000002</value></condition></filter>
+      <order attribute="ya_startdatetime" descending="false" />
+    </entity></fetch></fetchxml>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <LocalizedNames><LocalizedName description="施設の予約" languagecode="1041" /></LocalizedNames>
+  </savedquery>
+</savedqueries>

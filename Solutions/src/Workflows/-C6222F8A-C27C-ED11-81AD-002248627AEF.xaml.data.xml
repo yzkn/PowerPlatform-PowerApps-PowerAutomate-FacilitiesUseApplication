@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{c6222f8a-c27c-ed11-81ad-002248627aef}" Name="施設利用者決裁" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/-C6222F8A-C27C-ED11-81AD-002248627AEF.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>ya_facilityuserapproval</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <PrimaryEntity>ya_FacilityUser</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1041" description="施設利用者決裁" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{d5d97f6a-867b-4cab-8c95-19c926bb8a5c}">
+      <label languagecode="1041" description="受付" />
+    </steplabels>
+    <steplabels id="{ca15df84-980a-4ea3-b687-6217d54759b1}">
+      <label languagecode="1041" description="担当者" />
+    </steplabels>
+    <steplabels id="{e8a3a3b4-5bb9-4a4b-ace5-ff64781c764b}">
+      <label languagecode="1041" description="決裁（担当者）" />
+    </steplabels>
+    <steplabels id="{66a8149d-9e65-41ef-b3cf-c4d7aee65107}">
+      <label languagecode="1041" description="課長設定" />
+    </steplabels>
+    <steplabels id="{8cd56936-d98c-4dc2-ad91-606ae9834dc4}">
+      <label languagecode="1041" description="課長" />
+    </steplabels>
+    <steplabels id="{7a1b045a-a290-436b-9c60-6459217a03c6}">
+      <label languagecode="1041" description="課長決裁" />
+    </steplabels>
+    <steplabels id="{821de64f-bccf-4cc2-896d-731b1bf76097}">
+      <label languagecode="1041" description="決裁（課長）" />
+    </steplabels>
+  </labels>
+</Workflow>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1fe9e270-4d32-4277-9e4c-52d6a8d455e1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_id" select="1" icon="1" preview="1">
+        <row name="result" id="ya_requestid">
+          <cell name="ya_id" width="300" /><cell name="ya_progress" width="110" />
+          <cell name="ya_requestedon" width="100" />
+          <cell name="ya_personnel" width="100" />
+          <cell name="ya_corporatename" width="100" />
+          <cell name="ya_facilityuser" width="100" />
+          <cell name="ya_startdatetime" width="100" />
+          <cell name="ya_enddatetime" width="100" />
+          <cell name="ya_purpose" width="100" />
+          <cell name="ya_numberofusers" width="100" />
+          <cell name="ya_numberofstudents" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_request">
+          <attribute name="ya_requestid" />
+          <attribute name="ya_id" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="ya_id" descending="true" />
+          <attribute name="ya_requestedon" /><attribute name="ya_progress" />
+          <attribute name="ya_personnel" />
+          <attribute name="ya_corporatename" />
+          <attribute name="ya_facilityuser" />
+          <attribute name="ya_startdatetime" />
+          <attribute name="ya_enddatetime" />
+          <attribute name="ya_purpose" />
+          <attribute name="ya_numberofusers" />
+          <attribute name="ya_numberofstudents" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなRequests" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

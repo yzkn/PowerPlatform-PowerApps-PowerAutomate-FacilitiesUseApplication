@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{6f094501-ad64-4e88-ad5a-6085e6727188}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_id" select="1" icon="1" preview="1">
+        <row name="result" id="ya_facilityuserid">
+          <cell name="ya_id" width="163" />
+          <cell name="createdon" width="125" />
+          <cell name="ya_startdate" width="100" />
+          <cell name="ya_fullname" width="100" />
+          <cell name="ya_fullnamekana" width="100" />
+          <cell name="ya_approver1" width="100" />
+          <cell name="ya_approvedon1" width="124" />
+          <cell name="ya_approver2" width="100" />
+          <cell name="ya_approvedon2" width="121" />
+          <cell name="ya_phone" width="100" />
+          <cell name="ya_emergencycontact" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_facilityuser">
+          <attribute name="ya_facilityuserid" />
+          <attribute name="ya_id" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="ya_id" descending="true" />
+          <attribute name="ya_startdate" />
+          <attribute name="ya_fullname" />
+          <attribute name="ya_fullnamekana" />
+          <attribute name="ya_approver1" />
+          <attribute name="ya_approvedon1" />
+          <attribute name="ya_approver2" />
+          <attribute name="ya_approvedon2" />
+          <attribute name="ya_phone" />
+          <attribute name="ya_emergencycontact" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなFacilityUsers" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

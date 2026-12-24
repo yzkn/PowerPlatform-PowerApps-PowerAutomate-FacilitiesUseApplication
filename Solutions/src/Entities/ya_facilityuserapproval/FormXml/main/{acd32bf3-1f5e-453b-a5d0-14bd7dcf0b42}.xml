@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{acd32bf3-1f5e-453b-a5d0-14bd7dcf0b42}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{d5d97f6a-867b-4cab-8c95-19c926bb8a5c}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{38021dad-5867-4ca6-9276-19a7f84c711b}">
+          <labels>
+            <label description="受付" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{482f9420-8c01-4c4f-8a1e-9dcad3f113ab}" name="StageStep3_section1" labelid="{230e361c-0c2d-453c-a870-2bdec763ffe5}">
+                  <labels>
+                    <label description="受付" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ca15df84-980a-4ea3-b687-6217d54759b1}" showlabel="true" visible="true" labelid="{29c2304f-33e1-43d7-a7cd-89ea8e32b12a}">
+                        <labels>
+                          <label description="担当者" languagecode="1041" />
+                        </labels>
+                        <control id="bpf_ya_facilityuser_ya_facilityuserapproval:ya_approver1" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="ya_approver1" disabled="false" relationship="bpf_ya_facilityuser_ya_facilityuserapproval" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e8a3a3b4-5bb9-4a4b-ace5-ff64781c764b}" showlabel="true" visible="true" labelid="{4bf91b00-08ff-4ea3-bff5-2208ae5f3223}">
+                        <labels>
+                          <label description="決裁（担当者）" languagecode="1041" />
+                        </labels>
+                        <control id="bpf_ya_facilityuser_ya_facilityuserapproval:ya_approvedon1" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="ya_approvedon1" disabled="false" relationship="bpf_ya_facilityuser_ya_facilityuserapproval" isrequired="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{66a8149d-9e65-41ef-b3cf-c4d7aee65107}" name="StageStep9" locklevel="0" expanded="true" visible="false" labelid="{c4539b87-6585-4983-b887-2ddeaa5e087c}">
+          <labels>
+            <label description="課長設定" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{0358a7ad-0b65-d0a9-4fe8-5fa17b5ddc64}" name="StageStep9_section1" labelid="{fa3cdecc-1a5a-4550-a4aa-27bdf5cb3243}">
+                  <labels>
+                    <label description="課長設定" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8cd56936-d98c-4dc2-ad91-606ae9834dc4}" showlabel="true" visible="true" labelid="{d1bca5ff-469b-4f44-9432-498364f65d57}">
+                        <labels>
+                          <label description="課長" languagecode="1041" />
+                        </labels>
+                        <control id="bpf_ya_facilityuser_ya_facilityuserapproval:ya_approver2" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="ya_approver2" disabled="false" relationship="bpf_ya_facilityuser_ya_facilityuserapproval" isrequired="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{7a1b045a-a290-436b-9c60-6459217a03c6}" name="StageStep13" locklevel="0" expanded="true" visible="false" labelid="{e9929a9e-9318-4975-b55d-daf153275eb1}">
+          <labels>
+            <label description="課長決裁" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{7991a4dd-524e-666c-48e0-a40fc588cc76}" name="StageStep13_section1" labelid="{61f6ff90-58cf-4b83-b1c3-352f50635e8a}">
+                  <labels>
+                    <label description="課長決裁" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{821de64f-bccf-4cc2-896d-731b1bf76097}" showlabel="true" visible="true" labelid="{b672221e-7c3b-4c71-8eac-3fb2e78b6893}">
+                        <labels>
+                          <label description="決裁（課長）" languagecode="1041" />
+                        </labels>
+                        <control id="bpf_ya_facilityuser_ya_facilityuserapproval:ya_approvedon2" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="ya_approvedon2" disabled="false" relationship="bpf_ya_facilityuser_ya_facilityuserapproval" isrequired="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="情報" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="このエンティティ用のフォームです。" languagecode="1041" />
+    </Descriptions>
+  </systemform>
+</forms>

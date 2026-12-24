@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.22112.186" SolutionPackageVersion="9.2" languagecode="1041" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SolutionManifest>
+    <UniqueName>Kose</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Kose" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.1.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>YA</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="YA" languagecode="1041" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="YA" languagecode="1041" />
+      </Descriptions>
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>ya</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>10000</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="systemuser" behavior="1" />
+      <RootComponent type="1" schemaName="ya_facilityuser" behavior="0" />
+      <RootComponent type="1" schemaName="ya_facilityuserapproval" behavior="0" />
+      <RootComponent type="1" schemaName="ya_request" behavior="0" />
+      <RootComponent type="29" id="{52d79640-6e7c-ed11-81ad-002248627aef}" behavior="0" />
+      <RootComponent type="29" id="{c6222f8a-c27c-ed11-81ad-002248627aef}" behavior="0" />
+      <RootComponent type="62" schemaName="ya_7269a802bf759775" behavior="0" />
+      <RootComponent type="80" schemaName="ya_0caec48736f89bad" behavior="0" />
+      <RootComponent type="9" schemaName="ya_sex" behavior="0" />
+      <RootComponent type="9" schemaName="ya_transportation" behavior="0" />
+      <RootComponent type="380" schemaName="ya_kose_adminmail" behavior="0" />
+      <RootComponent type="1" schemaName="ya_facility" behavior="0" />
+      <RootComponent type="1" schemaName="ya_requestfacility" behavior="0" />
+      <RootComponent type="61" schemaName="ya_kose_form.js" behavior="0" />
+      <RootComponent type="29" id="{0cda8c71-98ec-59e9-9b9b-bfa92cc0784c}" behavior="0" />
+      <RootComponent type="29" id="{f9136635-4934-50c6-ba6e-48399af52d60}" behavior="0" />
+      <RootComponent type="29" id="{5ed81e40-3594-5536-b2e0-d2e553cb79bd}" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)" />
+        <Dependent type="80" schemaName="ya_0caec48736f89bad" displayName="施設利用管理" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.ActivityCalendarControl.ActivityCalendarControl" displayName="MscrmControls.ActivityCalendarControl.ActivityCalendarControl" solution="msdyn_UCICalendar (1.0.0.2316)" />
+        <Dependent type="60" displayName="情報" parentDisplayName="施設利用者" id="{c80734e7-24f7-4a42-a727-7954278c39eb}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.FieldControls.CheckboxControl" displayName="MscrmControls.FieldControls.CheckboxControl" solution="BaseCustomControlsCore (9.0.2211.2010)" />
+        <Dependent type="60" displayName="情報" parentDisplayName="利用申請" id="{678773c4-14c1-4e01-b425-e0685cfb5f45}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.Signature.SignatureControl" displayName="MscrmControls.Signature.SignatureControl" solution="CustomControlsCore (9.2.22112.00186)" />
+        <Dependent type="60" displayName="情報" parentDisplayName="利用申請" id="{678773c4-14c1-4e01-b425-e0685cfb5f45}" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

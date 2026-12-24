@@ -1,0 +1,358 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_kose_dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_kose_office365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Kose 管理者のメール (ya_kose_adminmail)": {
+          "defaultValue": "なし",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ya_kose_adminmail",
+            "description": "フローが失敗したときの通知の宛先。「なし」にすると通知しない"
+          }
+        }
+      },
+      "triggers": {
+        "手動でフローをトリガーします": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "施設と以前の申請の登録の処理": {
+          "runAfter": {},
+          "type": "Scope",
+          "actions": {
+            "元の施設": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": [
+                {
+                  "name": "陸上競技場",
+                  "code": "ya_fclathleticstadium",
+                  "order": 10
+                },
+                {
+                  "name": "補助競技場",
+                  "code": "ya_fclauxiliarystadium",
+                  "order": 20
+                },
+                {
+                  "name": "球技場",
+                  "code": "ya_fclballgamefield",
+                  "order": 30
+                },
+                {
+                  "name": "野球場",
+                  "code": "ya_fclbaseballstadium",
+                  "order": 40
+                },
+                {
+                  "name": "テニスコート",
+                  "code": "ya_fcltenniscourt",
+                  "order": 50
+                },
+                {
+                  "name": "水泳場",
+                  "code": "ya_fclnatatorium",
+                  "order": 60
+                },
+                {
+                  "name": "体育館",
+                  "code": "ya_fclgymnasium",
+                  "order": 70
+                },
+                {
+                  "name": "武道館",
+                  "code": "ya_fclbudokan",
+                  "order": 80
+                }
+              ]
+            },
+            "施設ごとに": {
+              "runAfter": {
+                "元の施設": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@outputs('元の施設')",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              },
+              "actions": {
+                "登録済みの施設": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "ya_facilities",
+                      "$select": "ya_facilityid",
+                      "$filter": "ya_code eq '@{items('施設ごとに')?['code']}'",
+                      "$top": 1
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "施設がないとき": {
+                  "runAfter": {
+                    "登録済みの施設": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "If",
+                  "expression": {
+                    "equals": [
+                      "@empty(outputs('登録済みの施設')?['body/value'])",
+                      true
+                    ]
+                  },
+                  "actions": {
+                    "施設を登録する": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "CreateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "ya_facilities",
+                          "item/ya_name": "@items('施設ごとに')?['name']",
+                          "item/ya_code": "@items('施設ごとに')?['code']",
+                          "item/ya_order": "@items('施設ごとに')?['order']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                },
+                "施設の行": {
+                  "runAfter": {
+                    "施設がないとき": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@coalesce(first(outputs('登録済みの施設')?['body/value'])?['ya_facilityid'], outputs('施設を登録する')?['body/ya_facilityid'])"
+                },
+                "以前の申請": {
+                  "runAfter": {
+                    "施設の行": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "ya_requests",
+                      "$select": "ya_startdatetime,ya_enddatetime,ya_progress,ya_corporatename,ya_purpose",
+                      "$filter": "@{items('施設ごとに')?['code']} eq true"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "登録済みの明細": {
+                  "runAfter": {
+                    "以前の申請": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "ya_requestfacilities",
+                      "$select": "_ya_request_value",
+                      "$filter": "_ya_facility_value eq @{outputs('施設の行')}"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "明細のある申請": {
+                  "runAfter": {
+                    "登録済みの明細": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@outputs('登録済みの明細')?['body/value']",
+                    "select": "@item()?['_ya_request_value']"
+                  }
+                },
+                "明細のない申請": {
+                  "runAfter": {
+                    "明細のある申請": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('以前の申請')?['body/value']",
+                    "where": "@not(contains(body('明細のある申請'), item()?['ya_requestid']))"
+                  }
+                },
+                "申請ごとに": {
+                  "runAfter": {
+                    "明細のない申請": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Foreach",
+                  "foreach": "@body('明細のない申請')",
+                  "runtimeConfiguration": {
+                    "concurrency": {
+                      "repetitions": 1
+                    }
+                  },
+                  "actions": {
+                    "明細を登録する": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "CreateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "ya_requestfacilities",
+                          "item/ya_name": "@{items('施設ごとに')?['name']}: @{coalesce(items('申請ごとに')?['ya_corporatename'], items('申請ごとに')?['ya_purpose'])}",
+                          "item/ya_request@odata.bind": "/ya_requests(@{items('申請ごとに')?['ya_requestid']})",
+                          "item/ya_facility@odata.bind": "/ya_facilities(@{outputs('施設の行')})",
+                          "item/ya_startdatetime": "@items('申請ごとに')?['ya_startdatetime']",
+                          "item/ya_enddatetime": "@items('申請ごとに')?['ya_enddatetime']",
+                          "item/ya_progress": "@items('申請ごとに')?['ya_progress']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "失敗したときの処理": {
+          "runAfter": {
+            "施設と以前の申請の登録の処理": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "管理者のメールがあるとき": {
+              "runAfter": {},
+              "type": "If",
+              "expression": {
+                "contains": [
+                  "@parameters('Kose 管理者のメール (ya_kose_adminmail)')",
+                  "@@"
+                ]
+              },
+              "actions": {
+                "管理者に通知する": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('Kose 管理者のメール (ya_kose_adminmail)')",
+                      "emailMessage/Subject": "[Kose] 施設と以前の申請の登録に失敗しました",
+                      "emailMessage/Body": "<p>フロー「施設と以前の申請の登録」の実行に失敗しました。</p><p><a href=\"https://make.powerautomate.com/environments/@{workflow()?['tags']?['environmentName']}/flows/@{workflow()?['name']}/runs/@{workflow()?['run']?['name']}\">実行の詳細</a></p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "失敗で終了する": {
+              "runAfter": {
+                "管理者のメールがあるとき": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut",
+                  "Skipped"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "施設と以前の申請の登録に失敗しました"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

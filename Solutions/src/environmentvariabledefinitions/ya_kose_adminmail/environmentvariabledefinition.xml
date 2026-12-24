@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ya_kose_adminmail">
+  <defaultvalue>なし</defaultvalue>
+  <description default="フローが失敗したときの通知の宛先。「なし」にすると通知しない">
+    <label description="フローが失敗したときの通知の宛先。「なし」にすると通知しない" languagecode="1041" />
+  </description>
+  <displayname default="Kose 管理者のメール">
+    <label description="Kose 管理者のメール" languagecode="1041" />
+  </displayname>
+  <introducedversion>1.1.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>
